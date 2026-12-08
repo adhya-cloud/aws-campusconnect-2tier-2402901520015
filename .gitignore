@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+shared/photos/*
+!shared/photos/.gitkeep
+screenshots/*
+!screenshots/.gitkeep
+*.pem
+*.key
+terraform.tfstate*
+*.tfvars

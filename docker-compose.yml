@@ -1,0 +1,36 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: studentdb
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: campusconnect-local
+      MYSQL_ROOT_PASSWORD: local-root-only
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - db-data:/var/lib/mysql
+  app:
+    build: ./app
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_NAME: studentdb
+      DB_USER: admin
+      DB_PASSWORD: campusconnect-local
+      PHOTO_DIR: /mnt/efs/photos
+      APP_SECRET: local-development-only
+      PORT: "8080"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./shared/photos:/mnt/efs/photos
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  db-data:
